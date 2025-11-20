@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Estudiante - Consulta de Cuentas</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="docente-container">
+        <!-- Header -->
+        <div class="docente-header">
+            <h1>Panel Estudiante - Consulta de Cuentas</h1>
+            <button class="logout-btn" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+
+        <!-- Contenido Principal -->
+        <div class="docente-content">
+            <!-- PANEL DE CUENTAS (SOLO LECTURA) -->
+            <div class="panel">
+                <h2>Cuentas Disponibles</h2>
+                
+                <!-- Mensaje de estado -->
+                <div id="cuentasMessage" class="message"></div>
+
+                <!-- Botón de actualizar -->
+                <div class="button-group">
+                    <button class="button secondary" id="refreshCuentasBtn">Actualizar</button>
+                </div>
+
+                <!-- Tabla de cuentas -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Código</th>
+                                <th>Descripción</th>
+                                <th>Tipo</th>
+                                <th>Naturaleza</th>
+                                <th>Situación</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuentasTable">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #aaa;">Cargando cuentas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="estudiante.js"></script>
+</body>
+</html>

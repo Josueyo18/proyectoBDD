@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Docente - Gestión Administrativa</title>
+    <link href="styles.css" rel="stylesheet">
+    <style>
+        /* Minimal styles for the panel toggle buttons */
+        .panel-toggle { margin-top: 12px; display:flex; gap:8px; }
+        .tab-btn { padding: 8px 12px; border-radius: 6px; border: 1px solid #444; background: #222; color: #fff; cursor: pointer; }
+        .tab-btn.active { background: #3b82f6; border-color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="docente-container">
+        <!-- Header -->
+        <div class="docente-header">
+            <h1>Panel de Administración - Docente</h1>
+            <button class="logout-btn" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+
+        <!-- Barra de pestañas para alternar paneles -->
+        <div style="padding: 0 20px; margin-top: 6px;">
+            <div class="panel-toggle" role="tablist" aria-label="Paneles">
+                <button id="btnPanelCuentas" class="tab-btn active" aria-controls="panelCuentas">Cuentas</button>
+                <button id="btnPanelUsuarios" class="tab-btn" aria-controls="panelUsuarios">Usuarios</button>
+                <button id="btnPanelEmpresas" class="tab-btn" aria-controls="panelEmpresas">Empresas</button>
+            </div>
+        </div>
+
+        <!-- Contenido Principal -->
+        <div class="docente-content">
+            <!-- PANEL DE CUENTAS -->
+            <div id="panelCuentas" class="panel">
+                <h2>Gestión de Cuentas</h2>
+                
+                <!-- Mensaje de estado -->
+                <div id="cuentasMessage" class="message"></div>
+
+                <!-- Formulario para crear cuenta -->
+                <div class="form-group">
+                    <label for="cuentaCodigo">Código:</label>
+                    <input type="text" id="cuentaCodigo" placeholder="Código de la cuenta">
+                </div>
+                <div class="form-group">
+                    <label for="cuentaDescripcion">Descripción:</label>
+                    <input type="text" id="cuentaDescripcion" placeholder="Descripción">
+                </div>
+                <div class="form-group">
+                    <label for="cuentaTipo">Tipo:</label>
+                    <input type="text" id="cuentaTipo" placeholder="Tipo de cuenta">
+                </div>
+                <div class="form-group">
+                    <label for="cuentaNaturaleza">Naturaleza:</label>
+                    <select id="cuentaNaturaleza">
+                        <option value="">Seleccione naturaleza</option>
+                        <option value="Deudora">Deudora</option>
+                        <option value="Acreedora">Acreedora</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cuentaEmpresa">Empresa:</label>
+                    <select id="cuentaEmpresa">
+                        <option value="">Seleccione empresa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="cuentaSituacion">Situación Financiera:</label>
+                    <input type="text" id="cuentaSituacion" placeholder="Situación financiera">
+                </div>
+                <div class="button-group">
+                    <button class="button success" id="createCuentaBtn">Crear Cuenta</button>
+                    <button class="button secondary" id="refreshCuentasBtn">Actualizar</button>
+                </div>
+
+                <!-- Tabla de cuentas -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Código</th>
+                                <th>Descripción</th>
+                                <th>Tipo</th>
+                                <th>Naturaleza</th>
+                                <th>Empresa</th>
+                                <th>Situación</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuentasTable">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #aaa;">Cargando cuentas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PANEL DE USUARIOS -->
+            <div id="panelUsuarios" class="panel" style="display: none;">
+                <h2>Gestión de Usuarios</h2>
+                
+                <!-- Mensaje de estado -->
+                <div id="usuariosMessage" class="message"></div>
+
+                <!-- Tabla de usuarios -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuariosTable">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #aaa;">Cargando usuarios...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PANEL DE EMPRESAS -->
+            <div id="panelEmpresas" class="panel" style="display: none;">
+                <h2>Gestión de Empresas</h2>
+
+                <div id="empresasMessage" class="message"></div>
+
+                <!-- Formulario para crear empresa -->
+                <div class="form-group">
+                    <label for="empresaNombre">Nombre:</label>
+                    <input type="text" id="empresaNombre" placeholder="Nombre de la empresa">
+                </div>
+                <div class="form-group">
+                    <label for="empresaRazon">Razón Social:</label>
+                    <input type="text" id="empresaRazon" placeholder="Razón social">
+                </div>
+                <div class="form-group">
+                    <label for="empresaIdentificacion">Identificación:</label>
+                    <input type="text" id="empresaIdentificacion" placeholder="NIT o identificación">
+                </div>
+                <div class="form-group">
+                    <label for="empresaDetalle">Detalle:</label>
+                    <input type="text" id="empresaDetalle" placeholder="Detalle (opcional)">
+                </div>
+                <div class="button-group">
+                    <button class="button success" id="createEmpresaBtn">Crear Empresa</button>
+                    <button class="button secondary" id="refreshEmpresasBtn">Actualizar</button>
+                </div>
+
+                <!-- Tabla de empresas -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Razón Social</th>
+                                <th>Identificación</th>
+                                <th>Detalle</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="empresasTable">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #aaa;">Cargando empresas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA EDITAR CUENTA -->
+    <div id="editCuentaModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeCuentaModal">&times;</span>
+            <div class="modal-header">Editar Cuenta</div>
+            <div class="form-group">
+                <label for="editCuentaCodigo">Código:</label>
+                <input type="text" id="editCuentaCodigo" placeholder="Código">
+            </div>
+            <div class="form-group">
+                <label for="editCuentaDescripcion">Descripción:</label>
+                <input type="text" id="editCuentaDescripcion" placeholder="Descripción">
+            </div>
+            <div class="form-group">
+                <label for="editCuentaTipo">Tipo:</label>
+                <input type="text" id="editCuentaTipo" placeholder="Tipo">
+            </div>
+            <div class="form-group">
+                <label for="editCuentaNaturaleza">Naturaleza:</label>
+                <select id="editCuentaNaturaleza">
+                    <option value="">Seleccione naturaleza</option>
+                    <option value="Deudora">Deudora</option>
+                    <option value="Acreedora">Acreedora</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="editCuentaEmpresa">Empresa:</label>
+                <select id="editCuentaEmpresa">
+                    <option value="">Seleccione empresa</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="editCuentaSituacion">Situación Financiera:</label>
+                <input type="text" id="editCuentaSituacion" placeholder="Situación">
+            </div>
+            <div class="modal-footer">
+                <button class="button secondary" id="closeCuentaModalBtn">Cancelar</button>
+                <button class="button success" id="saveCuentaChangesBtn">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA EDITAR USUARIO -->
+    <div id="editUsuarioModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeUsuarioModal">&times;</span>
+            <div class="modal-header">Editar Usuario</div>
+            <div class="form-group">
+                <label for="editUsuarioName">Usuario:</label>
+                <input type="text" id="editUsuarioName" placeholder="Nombre de usuario">
+            </div>
+            <div class="form-group">
+                <label for="editUsuarioRol">Rol:</label>
+                <select id="editUsuarioRol">
+                    <option value="">Seleccione un rol</option>
+                    <option value="Estudiante">Estudiante</option>
+                    <option value="Docente">Docente</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button class="button secondary" id="closeUsuarioModalBtn">Cancelar</button>
+                <button class="button success" id="saveUsuarioChangesBtn">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CONFIRMACIÓN DE ELIMINACIÓN -->
+    <div id="confirmDeleteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeConfirmModal">&times;</span>
+            <div class="modal-header">Confirmar Acción</div>
+            <p id="confirmMessage" style="color: white; margin-bottom: 20px;"></p>
+            <div class="modal-footer">
+                <button class="button secondary" id="cancelDeleteBtn">Cancelar</button>
+                <button class="button danger" id="confirmDeleteBtn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA EDITAR EMPRESA -->
+    <div id="editEmpresaModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeEmpresaModal">&times;</span>
+            <div class="modal-header">Editar Empresa</div>
+            <div class="form-group">
+                <label for="editEmpresaNombre">Nombre:</label>
+                <input type="text" id="editEmpresaNombre" placeholder="Nombre">
+            </div>
+            <div class="form-group">
+                <label for="editEmpresaRazon">Razón Social:</label>
+                <input type="text" id="editEmpresaRazon" placeholder="Razón social">
+            </div>
+            <div class="form-group">
+                <label for="editEmpresaIdentificacion">Identificación:</label>
+                <input type="text" id="editEmpresaIdentificacion" placeholder="Identificación">
+            </div>
+            <div class="form-group">
+                <label for="editEmpresaDetalle">Detalle:</label>
+                <input type="text" id="editEmpresaDetalle" placeholder="Detalle">
+            </div>
+            <div class="modal-footer">
+                <button class="button secondary" id="closeEmpresaModalBtn">Cancelar</button>
+                <button class="button success" id="saveEmpresaChangesBtn">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="docente.js"></script>
+    <script>
+        // Panel toggle logic: no-op if elements missing
+        document.addEventListener('DOMContentLoaded', function () {
+            const btnCuentas = document.getElementById('btnPanelCuentas');
+            const btnUsuarios = document.getElementById('btnPanelUsuarios');
+            const btnEmpresas = document.getElementById('btnPanelEmpresas');
+            const panelCuentas = document.getElementById('panelCuentas');
+            const panelUsuarios = document.getElementById('panelUsuarios');
+            const panelEmpresas = document.getElementById('panelEmpresas');
+
+            if (!btnCuentas || !btnUsuarios || !btnEmpresas || !panelCuentas || !panelUsuarios || !panelEmpresas) return;
+
+            function showPanel(name) {
+                panelCuentas.style.display = 'none';
+                panelUsuarios.style.display = 'none';
+                panelEmpresas.style.display = 'none';
+                btnCuentas.classList.remove('active');
+                btnUsuarios.classList.remove('active');
+                btnEmpresas.classList.remove('active');
+
+                if (name === 'cuentas') {
+                    panelCuentas.style.display = '';
+                    btnCuentas.classList.add('active');
+                } else if (name === 'usuarios') {
+                    panelUsuarios.style.display = '';
+                    btnUsuarios.classList.add('active');
+                } else {
+                    panelEmpresas.style.display = '';
+                    btnEmpresas.classList.add('active');
+                }
+            }
+
+            btnCuentas.addEventListener('click', () => showPanel('cuentas'));
+            btnUsuarios.addEventListener('click', () => showPanel('usuarios'));
+            btnEmpresas.addEventListener('click', () => showPanel('empresas'));
+        });
+    </script>
+</body>
+</html>
